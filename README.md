@@ -1,8 +1,11 @@
 # IELTS Writing AI Assistant
 
-Hệ thống hỗ trợ giám khảo chấm điểm và đánh giá bài viết IELTS Writing Task 2. AI chỉ đề xuất điểm tham khảo và nhận xét theo rubric; **giám khảo con người giữ toàn quyền quyết định điểm cuối, phê duyệt và chủ động gửi kết quả**.
+Hệ thống hỗ trợ giám khảo chấm điểm và đánh giá bài viết IELTS Writing Task 2. AI chỉ đề xuất điểm tham khảo và nhận xét theo rubric, giám khảo con người giữ toàn quyền quyết định điểm cuối, phê duyệt và chủ động gửi kết quả.
 
-> **Nguyên tắc cốt lõi:** Không để AI tự ý chốt điểm hoặc tự gửi email. Điểm tổng (Overall Band) tính bằng code Python (làm tròn nửa điểm), không để LLM tính. Dẫn chứng phải trích từ bài viết.
+> ***Nguyên tắc cốt lõi:***
+> - Không để AI tự ý chốt điểm hoặc tự gửi email.
+> - Điểm tổng (Overall Band) tính bằng code Python (làm tròn nửa điểm), không để LLM tính.
+> - Dẫn chứng phải trích từ bài viết.
 
 ---
 
@@ -139,11 +142,16 @@ python -m streamlit run app/streamlit_app.py
 Mở trình duyệt tại: `http://localhost:8501`
 
 ### Quy trình 5 bước trên giao diện Streamlit:
-1. **📝 1. Nhập bài:** Điền email thí sinh, đề bài và bài viết (khuyến nghị ≥ 250 từ). Bấm *Gửi bài chấm điểm*.
-2. **📊 2. Kết quả AI:** Xem dự thảo chấm 4 tiêu chí (TR, CC, LR, GRA), Overall Band, dẫn chứng và rubric trích xuất.
-3. **⚖️ 3. Giám khảo duyệt:** Điều chỉnh điểm theo nhận xét chuyên môn; có thể yêu cầu AI *Chấm lại (Re-grade)* 1 tiêu chí kèm phản hồi; tích chọn xác nhận và bấm *Duyệt*.
-4. **🎓 4. Kết quả cuối:** Xem trước mẫu thư kết quả; tích chọn xác nhận để *Gửi email* (xuất file ra `outbox/` hoặc gửi SMTP tùy cấu hình).
-5. **📈 5. Nhật ký (Logs):** Quan sát metrics độ trễ, token, số lần retry và lịch sử cuộc gọi AI/Email đã được mask bảo mật.
+
+**1. Nhập bài:** Điền email thí sinh, đề bài và bài viết (khuyến nghị ≥ 250 từ). Bấm *Gửi bài chấm điểm*.
+
+**2. Kết quả AI:** Xem dự thảo chấm 4 tiêu chí (TR, CC, LR, GRA), Overall Band, dẫn chứng và rubric trích xuất.
+
+**3. Giám khảo duyệt:** Điều chỉnh điểm theo nhận xét chuyên môn; có thể yêu cầu AI *Chấm lại (Re-grade)* 1 tiêu chí kèm phản hồi; tích chọn xác nhận và bấm *Duyệt*.
+
+**4. Kết quả cuối:** Xem trước mẫu thư kết quả; tích chọn xác nhận để *Gửi email* (xuất file ra `outbox/` hoặc gửi SMTP tùy cấu hình).
+
+**5. Nhật ký (Logs):** Quan sát metrics độ trễ, token, số lần retry và lịch sử cuộc gọi AI/Email đã được mask bảo mật.
 
 ---
 
@@ -192,6 +200,6 @@ ielts-writing-ai/
 
 ---
 
-## Lưu ý trước buổi Demo
-- Khuyến nghị sử dụng cấu hình mặc định (`LLM_PROVIDER=mock`, `USE_MOCK_RAG=true`, `EMAIL_MODE=file`) khi thuyết trình demo trên lớp để đảm bảo tốc độ tức thì (~3-5ms), mượt mà và không lo rủi ro nghẽn mạng hay lỗi quota từ API bên thứ ba.
+## Lưu ý demo
+- Khuyến nghị sử dụng cấu hình mặc định (`LLM_PROVIDER=mock`, `USE_MOCK_RAG=true`, `EMAIL_MODE=file`) để đảm bảo tốc độ tức thì (~3-5ms), mượt mà và không lo rủi ro nghẽn mạng hay lỗi quota từ API bên thứ ba.
 - Tài liệu kiến trúc và quyết định thiết kế chi tiết xem tại `docs/architecture.md` và `docs/decisions.md`.
